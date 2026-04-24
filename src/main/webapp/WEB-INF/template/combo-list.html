@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Danh sách Combo</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h2>Danh sách Siêu Combo</h2>
+            <a th:href="@{/combo/form}">
+                <button style="width: auto;">+ Tạo Combo mới</button>
+            </a>
+        </div>
+
+        <div th:if="${combos.empty}" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+            <p>Chưa có combo nào được tạo. Hãy tạo combo đầu tiên ngay!</p>
+        </div>
+
+        <div class="grid">
+            <div th:each="combo : ${combos}" class="card" style="padding: 1.5rem; background: white;">
+                <h3 th:text="${combo.comboName}" style="color: var(--primary-color); margin-bottom: 0.5rem;"></h3>
+                <div style="margin-bottom: 1rem;">
+                    <strong style="font-size: 0.875rem; color: var(--text-muted);">Món ăn trong combo:</strong>
+                    <ul style="list-style: none; margin-top: 0.5rem; font-size: 0.9rem;">
+                        <li th:each="item : ${combo.itemList}" th:text="'• ' + ${item}" style="margin-bottom: 0.25rem;"></li>
+                    </ul>
+                </div>
+                <div th:if="${combo.bannerPath}" style="font-size: 0.75rem; color: var(--text-muted);">
+                    Banner: <span th:text="${combo.bannerPath}"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

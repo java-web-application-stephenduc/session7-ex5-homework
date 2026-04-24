@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Tạo Siêu Combo</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="card">
+        <h2>Tạo Siêu Combo Ưu Đãi</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Kết hợp các món ăn để tạo ra gói combo hấp dẫn.</p>
+
+        <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+        <form th:action="@{/combo/save}" th:object="${combo}" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label>Tên Combo:</label>
+                <input type="text" th:field="*{comboName}" required placeholder="Ví dụ: Combo Gia Đình Tiết Kiệm">
+            </div>
+
+            <div class="form-group">
+                <label>Chọn các món trong Combo (Ít nhất 2 món):</label>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: white; padding: 1rem; border-radius: 0.5rem; border: 1px solid #d1d5db;">
+                    <div th:each="dish : ${availableDishes}" style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" th:field="*{itemList}" th:value="${dish.name}" style="width: auto;">
+                        <span th:text="${dish.name} + ' (' + ${dish.category} + ')'"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Banner quảng bá Combo:</label>
+                <input type="file" name="banner" accept="image/*">
+                <small style="color: var(--text-muted);">Hỗ trợ: JPG, PNG. Dung lượng tối đa 10MB.</small>
+            </div>
+
+            <button type="submit">
+                Lưu và Công bố Combo
+            </button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
